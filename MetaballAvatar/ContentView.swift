@@ -8,17 +8,26 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @State private var thinking: Float = 1
 
-#Preview {
-    ContentView()
+    var body: some View {
+        ZStack {
+            Color.white.ignoresSafeArea()
+
+            MetaballMetalView(thinking: $thinking)
+                .ignoresSafeArea()
+
+            VStack {
+                Spacer()
+                Toggle("Thinking", isOn: Binding(
+                    get: { thinking > 0.5 },
+                    set: { thinking = $0 ? 1 : 0 }
+                ))
+                .padding()
+                .background(.ultraThinMaterial)
+                .cornerRadius(14)
+                .padding(.bottom, 24)
+            }
+        }
+    }
 }
